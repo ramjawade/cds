@@ -91,7 +91,8 @@ later steps is flagged to the user in one line, never added. A scope change goes
   the prototype lacks.
 
 - Open the design in a real browser (see `cds:setup`) at every breakpoint's `check` width, in
-  every theme. A screenshot alone is not a review: without a browser check that passes, there
+  every theme. Check too that nothing is cut off or squeezed at 320px wide and with the browser's
+  text size at 200%. A screenshot alone is not a review: without a browser check that passes, there
   is no sign-off.
 - Run the full `/impeccable critique` and `/impeccable audit` with their scores (critique's
   heuristics out of 40, audit's dimensions 0 to 4). Critique includes Impeccable's own `detect`
