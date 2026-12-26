@@ -54,7 +54,8 @@ request spans more than the brief, narrow it, say why, and offer the rest as a f
 
 ### 2. Recon
 
-Read the product notes, the design system pages and any earlier prototype of the feature. Note tokens,
+Read the feature's `progress.md` for the confirmed brief (without one, save the brief there), the
+product notes, the design system pages and any earlier prototype of the feature. Note tokens,
 breakpoints and where the piece sits (background, neighbours, navigation around it). If `cds:setup`
 listed an open token difference, stop and ask about it first.
 

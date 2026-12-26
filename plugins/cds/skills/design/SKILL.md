@@ -26,8 +26,16 @@ Designs are HTML, never PNG. Use the design system pages named in the config.
 | 7 | Main app canvas | `/impeccable extract`, `/impeccable document` | Feature added to "<app name> (App)"; design system updated | - |
 | 8 | Build | The config's `build` process | Issue, plan, code, PR | User approves plan, then merges |
 
+## Saved progress
+
+Keep `<prototypes>/<feature>/progress.md`: the confirmed brief, the confirmed state list, the chosen
+version's file, and each gate passed with its date and who approved it. Write to it as soon as
+something is confirmed.
+
 ## Where to start
 
+- **A feature already in progress:** read its `progress.md` and carry on from the first step not yet
+  passed.
 - **New feature or redesign:** step 0, then step 1.
 - **Change to an approved feature** (it is already on the app canvas): skip steps 1 and 2 and size
   the change (below).
