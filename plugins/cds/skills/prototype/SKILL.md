@@ -41,7 +41,8 @@ never `ease-in`), UI motion under 300ms (sheets, drawers and toasts excepted), c
    Sharing the design system's tokens is not convergence: every version uses the design system pages.
 6. **Every version fully works.** Real interactions, realistic content as `sampleContent`
    describes. No lorem ipsum, no dead buttons.
-7. **The picker is chrome.** Copy [PICKER.md](PICKER.md) verbatim; it never takes the app's look.
+7. **The picker is chrome.** Use [harness.html](harness.html) as [PICKER.md](PICKER.md) says; it
+   never takes the app's look.
 8. **Nothing is deleted.** The picker and every version stay until the user says otherwise.
 
 ## Workflow
@@ -65,9 +66,10 @@ copy, replace one.
 
 ### 4. Build the picker harness
 
-A single self-contained HTML file, `<prototypes>/<feature>/index.html` (inline CSS and JS),
-that shows one version at a time, full size, in realistic context, plus the width switch. Switching
-is instant, with no animation.
+Copy [harness.html](harness.html) to `<prototypes>/<feature>/index.html` and fill its `CONFIG`. Build
+each version as its own self-contained HTML file (inline CSS and JS) beside it, in realistic
+context, following [PICKER.md](PICKER.md). The harness shows one version at a time, at full size,
+with the width switch.
 
 ### 5. Verify and hand off
 
@@ -91,9 +93,9 @@ which version, or what to combine, remove or add.
 
 - **Combine, remove or add** as asked, rebuild in the same picker, re-run step 5, show again.
 - `riff <version>`: a new round that diverges around that version's direction.
-- **On approval** (`keep <version>`): save that version alone as
-  `<prototypes>/<feature>/<version>.html`, keep the picker, and hand back to `cds:design`
-  step 3 (Refine). Never integrate it into app code.
+- **On approval** (`keep <version>`): record the chosen file in the feature's `progress.md`, keep
+  the picker, and hand back to `cds:design` step 3 (Refine), which works in that file,
+  `<prototypes>/<feature>/<version>.html`. Never integrate it into app code.
 
 ## Tone
 
