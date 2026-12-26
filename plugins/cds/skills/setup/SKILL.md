@@ -5,11 +5,26 @@ description: Set up the Canvas Design System (CDS) for a project. Finds or creat
 
 # CDS setup
 
-Do this yourself; the user does not run anything else. Ask one question at a time.
+Do this yourself; the user runs nothing apart from installing a missing skill. Ask one question at a time.
 
-**One time only.** Setup is done when `cds.config.json` exists at the repo root: then read it, do
-step 6 and nothing else. `PRODUCT.md` on its own does not mean setup is done. Redo setup only when
-the user asks.
+**One time only.** Setup is done when `cds.config.json` exists at the repo root: then read it, run
+steps 0 and 7 and nothing else. `PRODUCT.md` on its own does not mean setup is done. Redo setup only
+when the user asks.
+
+## 0. Skills CDS needs
+
+Do this before any question. CDS needs the **Impeccable** skill and **Emil Kowalski's design
+skills** (`emil-design-eng`, `animate`, `review-animations`). Look for them among the skills you can
+use. If one is missing, say which, give its commands, and wait while the user installs it:
+
+- Impeccable, for this project only: `npx impeccable install --providers=claude --scope=project`.
+  Or as a plugin: `/plugin marketplace add pbakaus/impeccable`, then install it from `/plugin`.
+- Emil's skills: `/plugin marketplace add emilkowalski/skills`, then
+  `/plugin install emil@emilkowalski`. Or `npx skills@latest add emilkowalski/skills`.
+
+Installing downloads code, so the user runs it or approves it. A new install may need a new
+session. Skills from a plugin carry a prefix, such as `/emil:animate`. If the user chooses to go on
+without one, list the CDS steps that will not run, and add that list to `notes` in the config.
 
 ## 1. Design system
 
@@ -31,10 +46,10 @@ variables, a theme file, Tailwind config) and say what you found. Then follow on
 - **Somewhere else** (Figma, a website): build the pages from what the user shares or exports, list
   the gaps, show it and wait for approval. `source`: `external`.
 
-## 2. Config file
+## 2. Settings
 
-Write `cds.config.json` at the repo root. Fill what you can find in the repo, show it, and ask only
-about what is missing. Mark nothing as decided that the user did not say.
+Agree the settings below, but don't write the file yet (step 6). Fill what you can find in the repo,
+show it, and ask only about what is missing. Mark nothing as decided that the user did not say.
 
 ```json
 {
@@ -90,15 +105,20 @@ If Playwright's Chromium or Chrome cannot be downloaded, Chrome for Testing's he
 storage.googleapis.com works; as root, start it with `--no-sandbox` and point `CHROME_PATH` at it
 for the Impeccable CLI. Say plainly if no browser works.
 
-## 6. Token check, before any demo
+## 6. Config file
+
+Write `cds.config.json` at the repo root, last: the file means setup is done, so a setup that stops
+earlier starts again.
+
+## 7. Token check, before any demo
 
 Compare the breakpoints, colours, spacing, radii and type that the feature's prototype or existing
 design uses with the design system pages. With `source` `code`, also compare the pages with the code.
 List every difference (for example a sidebar that starts at 992px where the config says 1024px)
 and ask which is right. Start no demo while a difference is open.
 
-## 7. Report
+## 8. Report
 
 Say in one or two lines what is ready and what is still open. Next step: `/cds:design`.
 
-**Rules:** the user runs nothing; `init` is never rerun unless they ask.
+**Rules:** apart from installing skills (step 0), the user runs nothing; `init` is never rerun unless they ask.

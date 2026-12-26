@@ -7,14 +7,14 @@ an approved design, one step at a time. It is a Claude Code plugin. CDS is in pi
 
 - [Claude Code](https://code.claude.com/docs).
 - The [Impeccable](https://impeccable.style) skill and
-  [Emil Kowalski's design skills](https://github.com/emilkowalski/skills), installed by hand for
-  now.
+  [Emil Kowalski's design skills](https://github.com/emilkowalski/skills). The
+  [plugin README](plugins/cds/README.md) has the install commands.
 - A browser Claude can run, for review and the canvas check.
 - Claude artifacts, for the design canvas.
 
 ## Install
 
-In your project, in Claude Code:
+In your project, in Claude Code (add `--scope project` to both to install for this project only):
 
 ```
 /plugin marketplace add ramjawade/cds
