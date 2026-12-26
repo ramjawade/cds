@@ -1,6 +1,7 @@
 /* CDS template. Sizes are in rem on the 16px browser default, so they follow the reader's text size.
    Borders, shadows and breakpoints stay in px. Shared by foundations.html and components.html.
-   Setup changes --brand and --font here, and the app name in both pages.
+   Setup changes --brand and --font here, and the app name in both pages. It also sets the light
+   --on-primary to white or dark, whichever contrasts more with the brand.
    Breakpoints: phone up to 47.9375rem, tablet 768, laptop 1024, desktop 1280. Sidebar from 1024. */
 :root{
   color-scheme:light;
@@ -159,7 +160,7 @@ th,td{text-align:left;padding:var(--s-2) var(--s-1);border-top:1px solid var(--l
 .t-label{font-size:var(--text-s);line-height:var(--lh-snug);font-weight:var(--w-medium)}
 .t-caption{font-size:var(--text-xs);line-height:var(--lh-snug);font-weight:var(--w-regular);color:var(--muted)}
 @media (min-width:768px){.t-display{font-size:var(--text-2xl)}}
-a.link{color:var(--primary);text-decoration:underline;text-underline-offset:0.15em}
+a.link{color:var(--primary-ink);text-decoration:underline;text-underline-offset:0.15em}
 a.link:hover{text-decoration-thickness:2px}
 .num{font-variant-numeric:tabular-nums}
 .styles{list-style:none;margin:0;padding:0}

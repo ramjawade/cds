@@ -36,9 +36,18 @@ variables, a theme file, Tailwind config) and say what you found. Then follow on
   [components.html](template/components.html) and the shared [system.css](template/system.css).
   Ask for the app name, the main colour (`--brand`) and the font (`--font`), one at a time. Set the
   colour and font in `system.css` and the name in both pages' title and sidebar. The template sizes
-  everything in `rem` on the 16px browser default; keep it that way. Check text contrast is at least
-  4.5:1 in light and dark. Check both pages in a browser at every width, then show them and wait for
+  everything in `rem` on the 16px browser default; keep it that way. Then check contrast (below). Check both pages in a browser at every width, then show them and wait for
   approval. `source`: `template`.
+  **Contrast, in light and dark.** Text on a main-colour button (`--on-primary` on `--primary`) and
+  `--primary-ink` on `--bg`, `--surface` and `--primary-soft` need 4.5:1. The focus ring
+  (`--primary` on `--surface`) needs 3:1.
+  - Set `--on-primary` to `#ffffff` or `#10131a`, whichever contrasts more with the button.
+  - If `--primary-ink` fails, mix more black (light) or white (dark) into it.
+  - If the focus ring fails, say so and propose a darker shade of the user's colour. Don't change
+    their colour without asking.
+  - Say when the main colour looks like `--success`, `--warning` or `--danger`, so a button could
+    read as a status.
+
 - **HTML pages:** use them as they are and record their paths. `source`: `page`.
 - **Only in code:** build the pages from the CSS or theme values, using the template's layout.
   Invent nothing; list what is missing and ask. Show it and wait for approval. The code stays the
