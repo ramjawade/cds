@@ -78,8 +78,10 @@ later steps is flagged to the user in one line, never added. A scope change goes
 - First list the feature's states and confirm the list with the user in one question. Check each
   of: default, empty, loading, error, success, disabled, long text and offline, plus the
   feature's own steps. Drop only a state that cannot happen, and say why.
-- Build every confirmed state into the prototype HTML, at every width and theme, with a
-  state switch in the harness so each one can be opened directly.
+- Build every confirmed state into the chosen version's file,
+  `<prototypes>/<feature>/<version>.html`, at every width and theme. It shows a state from
+  `?state=<id>`. List the states in the harness's `CONFIG.states`, so each one can be opened
+  directly.
 - Then refine with the Impeccable commands the feature needs.
 
 ## Review (step 4)
