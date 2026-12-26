@@ -19,7 +19,7 @@ Designs are HTML, never PNG. Use the design system pages named in the config.
 | 1 | Requirement discussion | `/impeccable shape` | Short brief with the scope locked | User confirms the brief |
 | 2 | Versions | `cds:prototype` (Claude or the user starts it) | Three HTML demos with a picker, navigation checked | Loop until the user approves one |
 | 3 | Refine, in HTML | `/impeccable` `layout`, `typeset`, `colorize`, `clarify`, `animate`, `onboard` | Detailed design with every state built | User confirms the state list |
-| 4 | Review, in a browser | `/impeccable` `critique`, `audit`, `harden`, `adapt`, then `polish` | Final design and states, findings fixed in the same step, scores | Browser check passes and no state is missing |
+| 4 | Review, in a browser | `/impeccable` `critique`, `audit`, `harden`, `adapt`, then `polish` | Final design and states, findings fixed in the same step, scores | Browser check passes, no state is missing; with no approver, the user approves the states |
 | 5 | Technical approval | The config's `approver`; skipped if none | Approved design and technical design | Their approval |
 | 6 | Move to canvas | `cds:canvas` | Feature canvas. Page 1: final, every size in one row. Page 2: all states, one row per state | - |
 | 6b | Check the canvas | Browser, side by side with the prototype | Canvas matches the prototype | User approves the canvas |
@@ -100,6 +100,8 @@ later steps is flagged to the user in one line, never added. A scope change goes
   `/impeccable polish`.
 - End the step with a short list: each command that ran and what it found, each that was skipped
   and why, and the scores before and after the fixes. Say plainly if one could not run.
+- If the config has no `approver`, step 5 is skipped, so show every state now and wait for the
+  user's approval before the canvas.
 
 ## Main app canvas (step 7)
 
