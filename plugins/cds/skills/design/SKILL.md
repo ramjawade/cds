@@ -18,16 +18,24 @@ Designs are HTML, never PNG. Use the design system pages named in the config.
 | 0 | Setup | `cds:setup` | Design system, config, product notes, a working browser, token check | Open token differences settled |
 | 1 | Requirement discussion | `/impeccable shape` | Short brief with the scope locked | User confirms the brief |
 | 2 | Versions | `cds:prototype` (Claude or the user starts it) | Three HTML demos with a picker, navigation checked | Loop until the user approves one |
-| 3 | Refine, in HTML | `layout`, `typeset`, `colorize`, `clarify`, `animate`, `onboard` | Detailed design with every state built | User confirms the state list |
-| 4 | Review, in a browser | `detect`, `measure`, `critique`, `audit`, `harden`, `adapt`, then `polish` | Final design and states, findings fixed in the same step, scores | Browser check passes and no state is missing |
+| 3 | Refine, in HTML | `/impeccable` `layout`, `typeset`, `colorize`, `clarify`, `animate`, `onboard` | Detailed design with every state built | User confirms the state list |
+| 4 | Review, in a browser | `/impeccable` `critique`, `audit`, `harden`, `adapt`, then `polish` | Final design and states, findings fixed in the same step, scores | Browser check passes, no state is missing; with no approver, the user approves the states |
 | 5 | Technical approval | The config's `approver`; skipped if none | Approved design and technical design | Their approval |
 | 6 | Move to canvas | `cds:canvas` | Feature canvas. Page 1: final, every size in one row. Page 2: all states, one row per state | - |
 | 6b | Check the canvas | Browser, side by side with the prototype | Canvas matches the prototype | User approves the canvas |
-| 7 | Main app canvas | `extract`, `document` | Feature added to "<app name> (App)"; design system updated | - |
+| 7 | Main app canvas | `/impeccable extract`, `/impeccable document` | Feature added to "<app name> (App)"; design system updated | - |
 | 8 | Build | The config's `build` process | Issue, plan, code, PR | User approves plan, then merges |
+
+## Saved progress
+
+Keep `<prototypes>/<feature>/progress.md`: the confirmed brief, the confirmed state list, the chosen
+version's file, and each gate passed with its date and who approved it. Write to it as soon as
+something is confirmed.
 
 ## Where to start
 
+- **A feature already in progress:** read its `progress.md` and carry on from the first step not yet
+  passed.
 - **New feature or redesign:** step 0, then step 1.
 - **Change to an approved feature** (it is already on the app canvas): skip steps 1 and 2 and size
   the change (below).
@@ -70,8 +78,10 @@ later steps is flagged to the user in one line, never added. A scope change goes
 - First list the feature's states and confirm the list with the user in one question. Check each
   of: default, empty, loading, error, success, disabled, long text and offline, plus the
   feature's own steps. Drop only a state that cannot happen, and say why.
-- Build every confirmed state into the prototype HTML, at every width and theme, with a
-  state switch in the harness so each one can be opened directly.
+- Build every confirmed state into the chosen version's file,
+  `<prototypes>/<feature>/<version>.html`, at every width and theme. It shows a state from
+  `?state=<id>`. List the states in the harness's `CONFIG.states`, so each one can be opened
+  directly.
 - Then refine with the Impeccable commands the feature needs.
 
 ## Review (step 4)
@@ -81,13 +91,18 @@ later steps is flagged to the user in one line, never added. A scope change goes
   the prototype lacks.
 
 - Open the design in a real browser (see `cds:setup`) at every breakpoint's `check` width, in
-  every theme. A screenshot alone is not a review: without a browser check that passes, there
+  every theme. Check too that nothing is cut off or squeezed at 320px wide and with the browser's
+  text size at 200%. A screenshot alone is not a review: without a browser check that passes, there
   is no sign-off.
-- Run `detect` and `measure` (align, optical) on the rendered page, then the full `critique` and
-  `audit` with their scores (critique's heuristics out of 40, audit's dimensions 0 to 4). Fix what
-  they find in the same step, then run `harden`, `adapt` and `polish`.
+- Run the full `/impeccable critique` and `/impeccable audit` with their scores (critique's
+  heuristics out of 40, audit's dimensions 0 to 4). Critique includes Impeccable's own `detect`
+  and `measure` (align, optical) checks on the rendered page; say if they did not run. Fix what
+  is found in the same step, then run `/impeccable harden`, `/impeccable adapt` and
+  `/impeccable polish`.
 - End the step with a short list: each command that ran and what it found, each that was skipped
   and why, and the scores before and after the fixes. Say plainly if one could not run.
+- If the config has no `approver`, step 5 is skipped, so show every state now and wait for the
+  user's approval before the canvas.
 
 ## Main app canvas (step 7)
 
@@ -101,7 +116,7 @@ later steps is flagged to the user in one line, never added. A scope change goes
 - Page 2, `Index`: one row per feature: what it covers, when it was approved, a link to its feature
   canvas and its folder in the repo.
 - A feature is added only after its canvas is approved and checked against its prototype (6b).
-- Then `extract`: add the feature's reusable parts and tokens to
+- Then `/impeccable extract`: add the feature's reusable parts and tokens to
   the design system pages, replacing any section the feature changes. With `source` `page`, ask
   before writing into the pages. With `source` `code`, list the new values; step 8 adds them to the
   code.
@@ -117,7 +132,9 @@ later steps is flagged to the user in one line, never added. A scope change goes
 - Changes asked at step 5 or 6b go back to step 3.
 - Claude can run `cds:prototype` itself with the confirmed brief; the user can also start it.
 - Impeccable commands run as `/impeccable <command>`; use only the ones the feature needs, and say
-  which were skipped.
+  which were skipped. `animate` is also one of Emil's skills: run `/impeccable animate`, and follow
+  Emil's `animate` for timing and easing.
+- If a command can't run, say so, check what you can by hand, and give no score for it.
 - Prototypes (the HTML demos) are never committed: they live in `<prototypes>/<feature>/`, which git
   ignores. In a cloud session keep them at the same path in the shared project folder. Older
   prototypes that are already committed stay where they are.

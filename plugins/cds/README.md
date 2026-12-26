@@ -13,8 +13,16 @@ requirement to an approved design, as one Claude Code plugin.
 ## You need
 
 - The [Impeccable](https://impeccable.style) skill and
-  [Emil Kowalski's design skills](https://github.com/emilkowalski/skills), installed by hand for
-  now.
+  [Emil Kowalski's design skills](https://github.com/emilkowalski/skills). Install them first, in
+  your project:
+
+  ```
+  npx impeccable install --providers=claude --scope=project
+  /plugin marketplace add emilkowalski/skills
+  /plugin install emil@emilkowalski
+  ```
+
+  The first line runs in a terminal, the other two in Claude Code.
 - A browser Claude can run, for review and the canvas check.
 - Claude artifacts, for the canvas (the Design type).
 
@@ -25,6 +33,13 @@ In your project:
 ```
 /plugin marketplace add ramjawade/cds
 /plugin install cds@cds
+```
+
+To install for one project only, run these in a terminal in that project:
+
+```
+claude plugin marketplace add ramjawade/cds --scope project
+claude plugin install cds@cds --scope project
 ```
 
 Then run `/cds:setup`. It writes `cds.config.json` at your repo root; every skill reads it.

@@ -1,6 +1,7 @@
 /* CDS template. Sizes are in rem on the 16px browser default, so they follow the reader's text size.
    Borders, shadows and breakpoints stay in px. Shared by foundations.html and components.html.
-   Setup changes --brand and --font here, and the app name in both pages.
+   Setup changes --brand and --font here, and the app name in both pages. It also sets the light
+   --on-primary to white or dark, whichever contrasts more with the brand.
    Breakpoints: phone up to 47.9375rem, tablet 768, laptop 1024, desktop 1280. Sidebar from 1024. */
 :root{
   color-scheme:light;
@@ -124,9 +125,9 @@ input,select{width:100%;min-height:var(--tap);padding:0 var(--s-3);border:1px so
 input[aria-invalid="true"]{border-color:var(--danger)}
 .field+.field{margin-top:var(--s-3)}
 .error{color:var(--danger);font-size:var(--text-s);margin:var(--s-1) 0 0}
-.row{display:flex;gap:var(--s-3);align-items:center;padding:var(--s-3) 0;border-top:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center;padding:var(--s-3) 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0}
-.row div{flex:1;min-width:0;overflow-wrap:anywhere}
+.row div{flex:1 1 12rem;min-width:0;overflow-wrap:anywhere}
 .row b{display:block}
 .row small{color:var(--muted)}
 .state{text-align:center;color:var(--muted)}
@@ -134,7 +135,10 @@ input[aria-invalid="true"]{border-color:var(--danger)}
 .state p{margin:0 0 var(--s-3)}
 .skeleton{height:0.875rem;border-radius:var(--r-sm);background:var(--surface2);margin-bottom:var(--s-3)}
 @media (prefers-reduced-motion:no-preference){
-  .btn{transition:transform var(--dur) var(--ease-out)}
+  .btn{transition:transform var(--dur-fast) var(--ease-out)}
+  dialog[open]{animation:enter var(--dur-slow) var(--ease-out)}
+  .toast{animation:enter var(--dur) var(--ease-out)}
+  @keyframes enter{from{opacity:0;translate:0 1rem}}
   .btn:active:not(:disabled){transform:scale(.97)}
   .skeleton{animation:pulse 1.4s ease-in-out infinite}
   @keyframes pulse{50%{opacity:.5}}
@@ -159,7 +163,7 @@ th,td{text-align:left;padding:var(--s-2) var(--s-1);border-top:1px solid var(--l
 .t-label{font-size:var(--text-s);line-height:var(--lh-snug);font-weight:var(--w-medium)}
 .t-caption{font-size:var(--text-xs);line-height:var(--lh-snug);font-weight:var(--w-regular);color:var(--muted)}
 @media (min-width:768px){.t-display{font-size:var(--text-2xl)}}
-a.link{color:var(--primary);text-decoration:underline;text-underline-offset:0.15em}
+a.link{color:var(--primary-ink);text-decoration:underline;text-underline-offset:0.15em}
 a.link:hover{text-decoration-thickness:2px}
 .num{font-variant-numeric:tabular-nums}
 .styles{list-style:none;margin:0;padding:0}

@@ -24,7 +24,7 @@ they hold the users, languages and constraints.
    Follow the instructions that the create call returns. Never add to another feature's canvas.
    For a change to an approved feature, update that feature's existing canvas instead of creating
    one, and redraw only the artboards the change touches.
-2. Take the state list confirmed at CDS step 3 and check that the prototype has every state. If
+2. Take the state list confirmed at CDS step 3 (in the feature's `progress.md`) and check that the prototype has every state. If
    one is missing, stop: it goes back to step 3, and the canvas never draws a state the prototype
    doesn't have. With no confirmed list (an older prototype), list the states first (default,
    empty, loading, error, success, disabled, long text, offline, plus the feature's own steps),
