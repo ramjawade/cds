@@ -1,0 +1,14 @@
+{
+  "name": "cds",
+  "description": "Canvas Design System plugin marketplace",
+  "owner": {
+    "name": "CDS"
+  },
+  "plugins": [
+    {
+      "name": "cds",
+      "source": "./plugins/cds",
+      "description": "Canvas Design System"
+    }
+  ]
+}
