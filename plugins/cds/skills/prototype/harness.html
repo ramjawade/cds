@@ -24,12 +24,13 @@ body{margin:0;background:#e6e6e6}
 .proto-picker select{height:28px;border:0;border-radius:999px;padding:0 8px;background:#222;color:#fff;font:inherit}
 @media (hover:hover) and (pointer:fine){.proto-picker-item:hover{color:rgba(255,255,255,.85)}}
 /* Narrow windows show the widths as numbers only, so the state list stays in view. */
+.proto-width-name{margin-right:.35em}
 @media (max-width:600px){.proto-width-name{display:none}.proto-picker-item{padding:0 9px}}
 @media (prefers-reduced-motion:reduce){.proto-picker[data-ready] .proto-picker-highlight{transition:none}}
 </style>
 </head>
 <body>
-<nav class="proto-picker" id="view" aria-label="Width and state"></nav>
+<nav class="proto-picker" id="view" aria-label="Width, theme and state"></nav>
 <main class="proto-stage"><iframe id="frame" title="Prototype"></iframe></main>
 <nav class="proto-picker" id="versions" aria-label="Prototype versions"></nav>
 
@@ -48,7 +49,9 @@ const CONFIG = {
     { name: 'Laptop', px: 1024 },
     { name: 'Desktop', px: 1440 },
   ],
-  // Empty until CDS step 3, then the confirmed states: { id: 'offline', label: 'Offline' }.
+  // The config's themes; the first is the default. With fewer than two, no switch is shown.
+  themes: ['light', 'dark'],
+  // Empty until CDS step 5, then the confirmed states: { id: 'offline', label: 'Offline' }.
   states: [],
 };
 
@@ -65,6 +68,7 @@ let v = n >= 1 && n <= CONFIG.versions.length ? n - 1 : 0;
 // Start on the widest width that fits the window.
 let w = pick(params.get('w'), CONFIG.widths, 'px',
   Math.max(0, CONFIG.widths.filter(x => x.px <= innerWidth).length - 1));
+let theme = CONFIG.themes.includes(params.get('theme')) ? params.get('theme') : (CONFIG.themes[0] || '');
 let state = params.get('state') || (CONFIG.states[0] ? CONFIG.states[0].id : '');
 
 const button = (parent, label, onClick) => {
@@ -96,6 +100,8 @@ const widthButtons = CONFIG.widths.map((x, i) => {
   b.setAttribute('aria-label', `${x.name}, ${x.px} wide`);
   return b;
 });
+const themeButtons = CONFIG.themes.length < 2 ? [] : (view.append(divider()), CONFIG.themes.map(t =>
+  button(view, t[0].toUpperCase() + t.slice(1), () => { theme = t; update(); load(); })));
 if (CONFIG.states.length) {
   const select = document.createElement('select');
   select.setAttribute('aria-label', 'State');
@@ -106,11 +112,15 @@ if (CONFIG.states.length) {
 }
 
 function load() {
-  frame.src = CONFIG.versions[v].file + (state ? `?state=${encodeURIComponent(state)}` : '');
+  const query = new URLSearchParams();
+  if (theme) query.set('theme', theme);
+  if (state) query.set('state', state);
+  frame.src = `${CONFIG.versions[v].file}?${query}`;
 }
 function update() {
   mark(versionButtons, v);
   mark(widthButtons, w);
+  mark(themeButtons, CONFIG.themes.indexOf(theme));
   const el = versionButtons[v];
   highlight.style.width = el.offsetWidth + 'px';
   highlight.style.transform = `translateX(${el.offsetLeft}px)`;
@@ -118,6 +128,7 @@ function update() {
   const url = new URL(location);
   url.searchParams.set('v', v + 1);
   url.searchParams.set('w', CONFIG.widths[w].px);
+  if (theme) url.searchParams.set('theme', theme);
   if (state) url.searchParams.set('state', state);
   history.replaceState(null, '', url);
 }

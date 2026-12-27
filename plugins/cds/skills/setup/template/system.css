@@ -145,12 +145,27 @@ input[aria-invalid="true"]{border-color:var(--danger)}
 }
 dialog{width:min(26.25rem,100%);max-width:100%;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);color:var(--fg);padding:var(--s-5);box-shadow:var(--shadow-2)}
 dialog::backdrop{background:rgba(0,0,0,.5)}
-dialog h3{margin:0 0 var(--s-2);font-size:var(--text-l)}
+dialog h2{margin:0 0 var(--s-2);font-size:var(--text-l)}
 dialog .line{justify-content:flex-end;margin-top:var(--s-4)}
 /* On phones a dialog is a bottom sheet */
 @media (max-width:767px){dialog{width:100%;margin:auto 0 0;border-radius:var(--r-lg) var(--r-lg) 0 0}}
 .toast{position:fixed;left:50%;bottom:4.75rem;transform:translateX(-50%);z-index:3;width:max-content;max-width:calc(100% - 2rem);background:var(--fg);color:var(--bg);border-radius:var(--r-md);padding:var(--s-3) var(--s-4);box-shadow:var(--shadow-2)}
 @media (min-width:1024px){.toast{bottom:var(--s-5)}}
+/* The screen's main action: full width above the tabs on phones, in the page from 768px. It is tied
+   to the top of the tabs, so it stays clear when large text wraps them; browsers without anchor
+   positioning use the rem value. The toast sits above it. .in-page keeps it in the page. */
+@media (max-width:1023px){main:has(.action:not(.in-page)){padding-bottom:8.5rem}}
+@media (max-width:767px){
+  .nav{anchor-name:--tabs}
+  .action:not(.in-page){position:fixed;left:var(--s-4);right:var(--s-4);bottom:4rem;bottom:calc(anchor(--tabs top) + var(--s-3));z-index:1;anchor-name:--action}
+  .action .btn{width:100%}
+  main:has(.action:not(.in-page)){padding-bottom:11rem}
+  body:has(.action:not(.in-page)) .toast{bottom:8rem;bottom:calc(anchor(--action top) + var(--s-3))}
+}
+/* A notice stays while its condition lasts, such as being offline */
+.notice{padding:var(--s-3) var(--s-4);border:1px solid var(--warning);border-radius:var(--r-md);background:color-mix(in srgb,var(--warning) 10%,var(--surface))}
+.notice b{display:block;color:var(--warning)}
+dialog .field{margin-top:var(--s-3)}
 table{width:100%;border-collapse:collapse;font-size:var(--text-s);overflow-wrap:anywhere}
 th,td{text-align:left;padding:var(--s-2) var(--s-1);border-top:1px solid var(--line)}
 

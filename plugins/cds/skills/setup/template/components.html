@@ -40,6 +40,12 @@
         </div>
         </div>
       </li>
+      <li>
+        <div><h3>Main action</h3><p>The screen's one main action. Full width above the tabs on phones, in the page on wider screens.</p></div>
+        <div class="demo">
+        <div class="action in-page"><button class="btn primary" type="button">Add item</button></div>
+        </div>
+      </li>
     </ul>
     <h2 id="inputs">Inputs</h2>
     <ul class="card components">
@@ -79,6 +85,12 @@
         </div>
       </li>
       <li>
+        <div><h3>Offline notice</h3><p>Says what still works. It stays until the connection returns.</p></div>
+        <div class="demo">
+        <div class="notice" role="status"><b>You're offline</b>Changes are saved here and sent when you reconnect.</div>
+        </div>
+      </li>
+      <li>
         <div><h3>Loading</h3><p>Placeholders in the shape of the content.</p></div>
         <div class="demo">
         <div class="skeleton" style="width:80%"></div><div class="skeleton"></div><div class="skeleton" style="width:60%"></div>
@@ -107,13 +119,26 @@
         <button class="btn" type="button" id="del">Open dialog</button>
         </div>
       </li>
+      <li>
+        <div><h3>Form dialog</h3><p>A short form without leaving the page. A bottom sheet on phones.</p></div>
+        <div class="demo">
+        <button class="btn" type="button" id="add">Open form</button>
+        </div>
+      </li>
     </ul>
   </main>
 </div>
 <dialog id="confirm" aria-labelledby="confirm-title">
-  <h3 id="confirm-title">Delete this item?</h3>
+  <h2 id="confirm-title">Delete this item?</h2>
   <p>You can't undo this.</p>
   <div class="line"><button class="btn" type="button" data-close>Cancel</button><button class="btn danger" type="button" data-close>Delete</button></div>
+</dialog>
+<dialog id="form" aria-labelledby="form-title">
+  <h2 id="form-title">Add item</h2>
+  <form method="dialog">
+    <div class="field"><label for="item">Name</label><input id="item" required></div>
+    <div class="line"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary">Add</button></div>
+  </form>
 </dialog>
 <div class="toast" role="status" id="toast" hidden>Saved</div>
 
@@ -129,7 +154,8 @@ document.getElementById('theme').addEventListener('click', () => {
 const links = [...document.querySelectorAll('.nav a.sub')];
 links.forEach(a => a.addEventListener('click', () => links.forEach(b => b.toggleAttribute('aria-current', a === b))));
 document.getElementById('del').addEventListener('click', () => document.getElementById('confirm').showModal());
-document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => document.getElementById('confirm').close()));
+document.getElementById('add').addEventListener('click', () => document.getElementById('form').showModal());
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
 let timer;
 document.getElementById('save').addEventListener('click', () => {
   const toast = document.getElementById('toast');
