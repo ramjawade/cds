@@ -14,7 +14,7 @@ when the user asks.
 ## 0. Skills CDS needs
 
 Do this before any question. CDS needs the **Impeccable** skill and **Emil Kowalski's design
-skills** (`emil-design-eng`, `animate`, `review-animations`). Look for them among the skills you can
+skills** (`emil-design-eng`, `improve-animations`). Look for them among the skills you can
 use. If one is missing, say which, give its commands, and wait while the user installs it:
 
 - Impeccable, for this project only: `npx impeccable install --providers=claude --scope=project`.
@@ -23,7 +23,7 @@ use. If one is missing, say which, give its commands, and wait while the user in
   `/plugin install emil@emilkowalski`. Or `npx skills@latest add emilkowalski/skills`.
 
 Installing downloads code, so the user runs it or approves it. A new install may need a new
-session. Skills from a plugin carry a prefix, such as `/emil:animate`. If the user chooses to go on
+session. Skills from a plugin carry a prefix, such as `/emil:emil-design-eng`. If the user chooses to go on
 without one, list the CDS steps that will not run, and add that list to `notes` in the config.
 
 ## 1. Design system

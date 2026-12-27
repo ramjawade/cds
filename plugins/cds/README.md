@@ -48,7 +48,8 @@ claude plugin install cds@cds --scope project
 
 Then run `/cds:setup`. It writes `cds.config.json` at your repo root; every skill reads it.
 
-## Maintaining
+## More
 
-The CDS document on claude.ai is the spec. A change to the flow goes into the document first, then
-into these skill files. Check the plugin with `claude plugin validate plugins/cds`.
+Pictures, an example and the changelog are in the
+[CDS repository](https://github.com/ramjawade/cds). To change CDS, read
+[how to contribute](https://github.com/ramjawade/cds/blob/main/CONTRIBUTING.md).
