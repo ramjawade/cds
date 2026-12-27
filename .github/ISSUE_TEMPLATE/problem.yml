@@ -1,0 +1,41 @@
+name: Problem
+description: Something in CDS doesn't work, or works differently from what you expected.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you ask for, what did Claude do, and what did you expect?
+    validations:
+      required: true
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Which command?
+      options:
+        - /cds:setup
+        - /cds:design
+        - /cds:prototype
+        - /cds:review
+        - /cds:canvas
+        - Installing CDS
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: CDS version
+      description: Run `claude plugin list` in a terminal.
+      placeholder: 0.5.1
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      placeholder: Windows 11, Claude Code 2.1.288
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: A screenshot or your `cds.config.json` helps. Remove names, emails and anything private first.

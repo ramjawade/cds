@@ -264,8 +264,8 @@ mistake on the canvas goes back to step 7. If the design no longer matches the i
 - Claude can run `cds:prototype` itself with the confirmed design description; the user can also
   start it.
 - Impeccable commands run as `/impeccable <command>`; use only the ones the feature needs, and say
-  which were skipped. `animate` is also one of Emil's skills: run `/impeccable animate`, and follow
-  Emil's `animate` for timing and easing.
+  which were skipped. For `animate`, run `/impeccable animate`, and follow Emil's
+  `emil-design-eng` for timing and easing.
 - If a command can't run, say so and check what you can by hand.
 - Prototypes (the HTML demos) are never committed, except a final draft shared when no link is
   possible: they live in `<prototypes>/<feature>/`, which git
