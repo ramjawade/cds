@@ -85,7 +85,13 @@ show it, and ask only about what is missing. Mark nothing as decided that the us
   "themes": ["light", "dark"],
   "language": "English",
   "sampleContent": "realistic content from the product's own subject",
-  "approver": null,
+  "approvers": {
+    "product": [{ "name": "Priya", "role": "Project manager", "email": "priya@example.com" }],
+    "design": [
+      { "name": "Sam", "role": "Tech lead", "email": "sam@example.com" },
+      { "name": "Lee", "role": "UI designer" }
+    ]
+  },
   "build": "the repo's own issue, plan, code and pull request process",
   "notes": []
 }
@@ -93,7 +99,16 @@ show it, and ask only about what is missing. Mark nothing as decided that the us
 
 - `breakpoints`: the values above are the CDS default. Use the project's own if it has them, and
   update the template pages to match. A breakpoint runs up to the next one's `min`.
-- `approver`: who does technical approval (CDS step 5) and how. `null` skips the step.
+- `approvers`: two levels, each a list of people with a `name`, a `role` and, for email approvals, an
+  `email` (optional). The names above are only examples. The config is committed, so ask before
+  adding an address.
+  - `product`: project managers or project owners, who give the go / no-go on the idea (CDS step 4).
+  - `design`: UI designers or tech leads, who approve the feature canvas (CDS step 8).
+
+  Ask about each level separately, and suggest more than one person, so work doesn't wait when
+  someone is away. Any one person on a level's list can approve for it. An empty list (`[]`) means
+  the user approves that level. An older config with a single `approver` is read as one person in
+  `design`, with `product` empty.
 - `notes`: project rules that every CDS skill must follow.
 
 ## 3. Ignore prototypes
@@ -109,7 +124,7 @@ product notes and the design system pages.
 
 ## 5. Browser
 
-Check that a browser runs here, because review (step 4) and the canvas check (step 6b) need one.
+Check that a browser runs here, because the design review (step 6) and the canvas check (step 7) need one.
 If Playwright's Chromium or Chrome cannot be downloaded, Chrome for Testing's headless shell from
 storage.googleapis.com works; as root, start it with `--no-sandbox` and point `CHROME_PATH` at it
 for the Impeccable CLI. Say plainly if no browser works.

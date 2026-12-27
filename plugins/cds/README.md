@@ -1,14 +1,18 @@
 # CDS plugin
 
 The Canvas Design System (CDS) helps a project set up its design system and take each feature from
-requirement to an approved design, as one Claude Code plugin.
+an idea to an approved design, as one Claude Code plugin.
+
+`/cds:design` runs the ideal flow, step 0 to 10. Every skill below can also be used alone, at any
+time; it then skips the approvals and asks for anything an earlier step would have made.
 
 | Skill | Command | CDS step |
 |---|---|---|
 | setup | `/cds:setup` | 0: design system, config file, product notes, browser and token check |
-| design | `/cds:design` | Runs the whole flow, 0 to 8, and takes changes to approved features |
-| prototype | `/cds:prototype` | 2: three HTML versions behind a picker, looped until one is approved |
-| canvas | `/cds:canvas` | 6 and 6b: feature canvas, checked against the prototype |
+| design | `/cds:design` | Runs the whole flow, 0 to 10, and takes changes to approved features |
+| review | `/cds:review` | 6: one design review: quality and the design system, with one report |
+| prototype | `/cds:prototype` | 2: three HTML versions behind a picker, looped until one is the final draft |
+| canvas | `/cds:canvas` | 7: feature canvas, checked against the prototype |
 
 ## You need
 

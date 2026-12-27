@@ -1,12 +1,15 @@
 ---
 name: prototype
-description: CDS step 2. Build three genuinely different HTML versions of one feature from its confirmed brief, behind a visual picker, and loop until the user approves one. Use when cds:design reaches step 2, or when the user asks for versions or a /cds:prototype of a feature.
+description: CDS step 2. Build three genuinely different HTML versions of one feature from its confirmed design description, behind a visual picker, and loop until the user chooses one as the final draft. Use when cds:design reaches step 2, or when the user asks for versions or a /cds:prototype of a feature.
 ---
 
-# CDS versions (step 2)
+# CDS prototype (step 2)
 
 Adapted from Emil Kowalski's `prototype` skill (MIT, see [LICENSE](LICENSE)). Inside CDS use this
 one, not the generic skill.
+
+This skill also works alone, without the rest of the flow. It still needs a brief: the design
+description from step 1, or one the user gives here.
 
 Read `cds.config.json` first; if it is missing, run `cds:setup`. Paths, breakpoints, themes, design
 language, sample content and project rules come from it.
@@ -15,7 +18,8 @@ language, sample content and project rules come from it.
 
 If the user runs this skill with no brief, and no confirmed brief exists for the feature, reply only:
 
-> I need a confirmed brief first. Shall I start the requirement step (`/impeccable shape`)?
+> I need a brief first. Tell me what to design and what is out of scope, or shall I start the idea
+> step (`/impeccable shape`)?
 
 Claude can start this skill itself once the brief is confirmed; the user can also start it.
 
@@ -54,8 +58,7 @@ request spans more than the brief, narrow it, say why, and offer the rest as a f
 
 ### 2. Recon
 
-Read the feature's `progress.md` for the confirmed brief (without one, save the brief there), the
-product notes, the design system pages and any earlier prototype of the feature. Note tokens,
+Read the feature's `progress.md` (in `<canvas>/<feature>/`) for the confirmed brief, the product notes, the design system pages and any earlier prototype of the feature. Note tokens,
 breakpoints and where the piece sits (background, neighbours, navigation around it). If `cds:setup`
 listed an open token difference, stop and ask about it first.
 
@@ -70,7 +73,7 @@ copy, replace one.
 Copy [harness.html](harness.html) to `<prototypes>/<feature>/index.html` and fill its `CONFIG`. Build
 each version as its own self-contained HTML file (inline CSS and JS) beside it, in realistic
 context, following [PICKER.md](PICKER.md). The harness shows one version at a time, at full size,
-with the width switch.
+with the width and theme switches.
 
 ### 5. Verify and hand off
 
@@ -90,13 +93,13 @@ If no browser runs, say so plainly instead of skipping the check. Then present t
 Close with the file path, the keys to flip, the "Flagged, not added" list if any, and one question:
 which version, or what to combine, remove or add.
 
-### 6. Loop until approved
+### 6. Loop until one is chosen
 
 - **Combine, remove or add** as asked, rebuild in the same picker, re-run step 5, show again.
 - `riff <version>`: a new round that diverges around that version's direction.
-- **On approval** (`keep <version>`): record the chosen file in the feature's `progress.md`, keep
-  the picker, and hand back to `cds:design` step 3 (Refine), which works in that file,
-  `<prototypes>/<feature>/<version>.html`. Never integrate it into app code.
+- **When one is chosen** (`keep <version>`): it is the final draft. Record its file in the feature's
+  `progress.md` (run alone, say it in the chat instead), keep the picker, and hand back to `cds:design` step 3 (Critique). Later steps work
+  in that same file, `<prototypes>/<feature>/<version>.html`. Never integrate it into app code.
 
 ## Tone
 

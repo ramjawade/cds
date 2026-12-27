@@ -1,6 +1,6 @@
 # CDS (Canvas Design System)
 
-CDS helps a project set up its design system quickly, then take each feature from requirement to
+CDS helps a project set up its design system quickly, then take each feature from an idea to
 an approved design, one step at a time. It is a Claude Code plugin. CDS is in pilot.
 
 ## What you need
@@ -25,7 +25,7 @@ In your project, in Claude Code (add `--scope project` to both to install for th
 
 1. Run `/cds:setup`. It finds or creates your design system and writes `cds.config.json` at your
    repo root.
-2. Run `/cds:design` to take a feature from requirement to an approved design.
+2. Run `/cds:design` to take a feature from an idea to an approved design.
 
 The [plugin README](plugins/cds/README.md) lists every command.
 
